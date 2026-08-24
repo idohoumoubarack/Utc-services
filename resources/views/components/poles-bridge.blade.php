@@ -1,0 +1,51 @@
+<section class="py-24 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16" data-aos="fade-up">
+            <span class="text-accent font-bold text-sm uppercase tracking-widest">Notre Écosystème</span>
+            <h2 class="text-3xl md:text-4xl font-display font-extrabold text-primary mt-4">
+                Des prestations spécialisées par pôle
+            </h2>
+            <p class="text-gray-600 mt-4 max-w-2xl mx-auto">
+                UTC-SERVICES s'appuie sur deux structures dédiées pour répondre à des besoins spécifiques de formation et d'innovation.
+            </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8">
+            <!-- UTC-ACADEMY -->
+            <div class="relative bg-primary rounded-3xl p-10 text-white overflow-hidden group hover:shadow-2xl transition-all duration-500" data-aos="fade-right">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-accent/10 rounded-full blur-3xl -mr-16 -mt-16 group-hover:bg-accent/20 transition-all"></div>
+                <div class="relative z-10">
+                    <div class="w-14 h-14 bg-accent rounded-xl flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-display font-bold mb-4">UTC-ACADEMY</h3>
+                    <p class="text-gray-300 mb-8 leading-relaxed">
+                        Le pôle éducatif dédié à la montée en compétences numériques. Formations intensives, camps de vacances et programmes de reconversion pour les talents de demain.
+                    </p>
+                    <a href="" class="inline-flex items-center bg-accent text-primary px-6 py-3 rounded-xl font-bold hover:bg-accent-dark transition-colors">
+                        Découvrir les formations
+                        <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- UTC-SHINE -->
+            <div class="relative bg-white rounded-3xl p-10 border-2 border-gray-100 overflow-hidden group hover:border-accent/50 hover:shadow-2xl transition-all duration-500" data-aos="fade-left">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl -mr-16 -mt-16 group-hover:bg-primary/10 transition-all"></div>
+                <div class="relative z-10">
+                    <div class="w-14 h-14 bg-primary rounded-xl flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-display font-bold text-primary mb-4">UTC-SHINE</h3>
+                    <p class="text-gray-600 mb-8 leading-relaxed">
+                        Le pôle incubation et innovation. Nous accompagnons les porteurs de projets de l'idéation au lancement, en fournissant mentorat, ressources et réseau.
+                    </p>
+                    <a href="" class="inline-flex items-center bg-primary text-white px-6 py-3 rounded-xl font-bold hover:bg-primary-dark transition-colors">
+                        Soumettre un projet
+                        <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

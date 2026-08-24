@@ -1,0 +1,36 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('albums', function (Blueprint $table) {
+            $table->id();
+            $table->string('title');
+            $table->string('slug')->unique();
+            $table->text('description')->nullable();
+            $table->enum('category', ['evenement', 'formation', 'camp', 'projet', 'autre'])
+                  ->default('evenement');
+            $table->string('cover_image')->nullable();
+            $table->foreignId('program_id')->nullable()->constrained()->nullOnDelete();
+            $table->date('event_date')->nullable();
+            $table->string('location')->nullable();
+            $table->integer('media_count')->default(0);
+            $table->boolean('is_published')->default(true);
+            $table->boolean('is_featured')->default(false);
+            $table->integer('sort_order')->default(0);
+            $table->integer('views_count')->default(0);
+            $table->timestamps();
+            $table->softDeletes();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('albums');
+    }
+};

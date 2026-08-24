@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+/* 1. Définition du Design System (Nouvelle syntaxe Tailwind v4) */
+@theme {
+  --color-primary: #2D3E51;
+  --color-primary-dark: #1A2530;
+  --color-primary-light: #3D5168;
+  --color-accent: #FDD500;
+  --color-accent-dark: #E5C200;
+
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+/* 2. Styles de base globaux */
+@layer base {
+  body {
+    @apply bg-white text-slate-900 antialiased;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    @apply text-primary font-bold tracking-tight;
+  }
+
+  /* Personnalisation de la scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-gray-100;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-primary rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-primary-dark;
+  }
+}
+
+/* 3. Composants réutilisables */
+@layer components {
+  .btn-primary {
+    @apply bg-accent text-primary px-6 py-3 rounded-xl font-bold
+           hover:bg-accent-dark hover:shadow-lg hover:shadow-accent/20
+           transition-all duration-300;
+  }
+}
