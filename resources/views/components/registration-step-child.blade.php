@@ -51,27 +51,58 @@
         <p class="text-xs text-gray-500 mt-1">L'enfant doit avoir entre 8 et 16 ans</p>
     </div>
 
-    <!-- Genre -->
+        <!-- Genre -->
     <div>
         <label class="block text-sm font-bold text-primary mb-2">
             Genre <span class="text-red-500">*</span>
         </label>
         <div class="grid grid-cols-3 gap-4">
-            <label class="relative flex items-center justify-center p-4 border-2 border-gray-200 rounded-xl cursor-pointer hover:border-accent transition-colors" :class="{ 'border-accent bg-accent/5': formData.child_gender === 'garcon' }">
-                <input type="radio" name="child_gender" value="garcon" x-model="formData.child_gender" class="sr-only">
+            
+            <!-- Option Garçon -->
+            <label for="gender_garcon" 
+                   class="relative flex flex-col items-center justify-center p-4 border-2 border-gray-200 rounded-xl cursor-pointer hover:border-accent/50 transition-all duration-200 group" 
+                   :class="{ 'border-accent bg-accent/5 ring-1 ring-accent/20': formData.child_gender === 'garcon' }">
+                <input type="radio" id="gender_garcon" name="child_gender" value="garcon" x-model="formData.child_gender" class="sr-only">
+                
+                <!-- Indicateur visuel personnalisé (Cercle) -->
+                <span class="w-5 h-5 rounded-full border-2 border-gray-300 mb-2 group-hover:border-accent transition-colors duration-200"
+                      :class="{ 'border-accent bg-accent': formData.child_gender === 'garcon' }">
+                    <span class="block w-2.5 h-2.5 rounded-full bg-white m-0.5" x-show="formData.child_gender === 'garcon'" x-transition.scale></span>
+                </span>
+                
                 <span class="font-semibold text-primary">Garçon</span>
             </label>
-            <label class="relative flex items-center justify-center p-4 border-2 border-gray-200 rounded-xl cursor-pointer hover:border-accent transition-colors" :class="{ 'border-accent bg-accent/5': formData.child_gender === 'fille' }">
-                <input type="radio" name="child_gender" value="fille" x-model="formData.child_gender" class="sr-only">
+
+            <!-- Option Fille -->
+            <label for="gender_fille" 
+                   class="relative flex flex-col items-center justify-center p-4 border-2 border-gray-200 rounded-xl cursor-pointer hover:border-accent/50 transition-all duration-200 group" 
+                   :class="{ 'border-accent bg-accent/5 ring-1 ring-accent/20': formData.child_gender === 'fille' }">
+                <input type="radio" id="gender_fille" name="child_gender" value="fille" x-model="formData.child_gender" class="sr-only">
+                
+                <span class="w-5 h-5 rounded-full border-2 border-gray-300 mb-2 group-hover:border-accent transition-colors duration-200"
+                      :class="{ 'border-accent bg-accent': formData.child_gender === 'fille' }">
+                    <span class="block w-2.5 h-2.5 rounded-full bg-white m-0.5" x-show="formData.child_gender === 'fille'" x-transition.scale></span>
+                </span>
+                
                 <span class="font-semibold text-primary">Fille</span>
             </label>
-            <label class="relative flex items-center justify-center p-4 border-2 border-gray-200 rounded-xl cursor-pointer hover:border-accent transition-colors" :class="{ 'border-accent bg-accent/5': formData.child_gender === 'autre' }">
-                <input type="radio" name="child_gender" value="autre" x-model="formData.child_gender" class="sr-only">
+
+            <!-- Option Autre -->
+            <label for="gender_autre" 
+                   class="relative flex flex-col items-center justify-center p-4 border-2 border-gray-200 rounded-xl cursor-pointer hover:border-accent/50 transition-all duration-200 group" 
+                   :class="{ 'border-accent bg-accent/5 ring-1 ring-accent/20': formData.child_gender === 'autre' }">
+                <input type="radio" id="gender_autre" name="child_gender" value="autre" x-model="formData.child_gender" class="sr-only">
+                
+                <span class="w-5 h-5 rounded-full border-2 border-gray-300 mb-2 group-hover:border-accent transition-colors duration-200"
+                      :class="{ 'border-accent bg-accent': formData.child_gender === 'autre' }">
+                    <span class="block w-2.5 h-2.5 rounded-full bg-white m-0.5" x-show="formData.child_gender === 'autre'" x-transition.scale></span>
+                </span>
+                
                 <span class="font-semibold text-primary">Autre</span>
             </label>
+
         </div>
     </div>
-
     <!-- Niveau scolaire -->
     <div>
         <label for="child_school_level" class="block text-sm font-bold text-primary mb-2">

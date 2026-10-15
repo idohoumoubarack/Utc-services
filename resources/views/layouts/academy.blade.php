@@ -5,7 +5,10 @@
     @include('components.academy-main-navbar')
 
     {{-- Contenu des pages Academy --}}
-    <main>
+    <main class="min-h-screen">
         @yield('academy-content')
     </main>
+
+    {{-- ✅ AJOUT DU FOOTER SPÉCIFIQUE À L'ACADEMY --}}
+    @include('components.academy-footer')
 @endsection

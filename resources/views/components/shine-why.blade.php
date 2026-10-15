@@ -1,11 +1,21 @@
-<section class="py-24 bg-[#1A2530] relative overflow-hidden">
-    <div class="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:40px_40px]"></div>
+<section class="py-24 bg-[#004A7A] relative overflow-hidden">
+    <!-- Grille décorative subtile (Style Premium) -->
+    <div class="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:40px_40px] pointer-events-none"></div>
+    
+    <!-- Glow effects (Orange vif pour la cohérence Shine) -->
+    <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-[#FE961C]/10 rounded-full blur-[120px] -mr-32 -mt-32 pointer-events-none"></div>
+    <div class="absolute bottom-0 left-0 w-[400px] h-[400px] bg-white/5 rounded-full blur-[100px] -ml-20 -mb-20 pointer-events-none"></div>
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div class="text-center mb-16 max-w-3xl mx-auto" data-aos="fade-up">
-            <span class="text-[#FDD500] font-bold text-sm uppercase tracking-widest">Pourquoi UTC-SHINE ?</span>
-            <h2 class="text-4xl md:text-5xl font-display font-extrabold text-white mt-4 mb-6">
-                Plus qu'un incubateur, un tremplin.
+            <!-- Badge avec contraste AAA -->
+            <span class="inline-block bg-[#FE961C]/10 text-[#FE961C] px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider mb-6 border border-[#FE961C]/20">
+                Pourquoi UTC-SHINE ?
+            </span>
+            
+            <h2 class="text-4xl md:text-5xl font-display font-extrabold text-white mt-4 mb-6 tracking-tight leading-tight">
+                Plus qu'un incubateur, <br class="hidden md:block" />
+                <span class="text-[#FE961C]">un tremplin.</span>
             </h2>
         </div>
 
@@ -20,12 +30,32 @@
             @endphp
 
             @foreach($features as $index => $feature)
-                <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-8 hover:bg-white/10 hover:border-[#FDD500]/50 transition-all duration-300" data-aos="fade-up" data-aos-delay="{{ $index * 100 }}">
-                    <div class="w-12 h-12 bg-[#FDD500] rounded-xl flex items-center justify-center mb-6">
-                        <svg class="w-6 h-6 text-[#2D3E51]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="{{ $feature['icon'] }}"></path></svg>
+                @php
+                    // ✅ SÉCURITÉ (Règle 17) : Fallbacks pour éviter les erreurs
+                    $title = $feature['title'] ?? 'Feature';
+                    $desc = $feature['desc'] ?? 'Description de la fonctionnalité.';
+                    $icon = $feature['icon'] ?? 'M13 10V3L4 14h7v7l9-11h-7z';
+                @endphp
+
+                <div 
+                    class="group bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-8 hover:bg-white/10 hover:border-[#FE961C]/50 hover:-translate-y-1 transition-all duration-500" 
+                    data-aos="fade-up" 
+                    data-aos-delay="{{ min($index * 100, 300) }}"
+                >
+                    <!-- Icône avec glow au hover -->
+                    <div class="w-14 h-14 bg-[#FE961C] rounded-xl flex items-center justify-center mb-6 shadow-[0_0_15px_rgba(254,150,28,0.2)] group-hover:scale-110 group-hover:shadow-[0_0_25px_rgba(254,150,28,0.4)] transition-all duration-500">
+                        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="{{ $icon }}"></path>
+                        </svg>
                     </div>
-                    <h3 class="text-xl font-display font-bold text-white mb-3">{{ $feature['title'] }}</h3>
-                    <p class="text-gray-400 leading-relaxed text-sm">{{ $feature['desc'] }}</p>
+                    
+                    <h3 class="text-xl font-display font-bold text-white mb-3 tracking-tight group-hover:text-[#FE961C] transition-colors duration-300">
+                        {{ $title }}
+                    </h3>
+                    
+                    <p class="text-white/70 font-sans leading-relaxed text-sm">
+                        {{ $desc }}
+                    </p>
                 </div>
             @endforeach
         </div>

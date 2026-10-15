@@ -1,11 +1,16 @@
-<section class="py-24 bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<section class="py-24 bg-background relative overflow-hidden">
+    <!-- Élément décoratif subtil pour la profondeur -->
+    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-academy-accent/5 rounded-full blur-[120px] pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div class="text-center mb-16 max-w-3xl mx-auto" data-aos="fade-up">
-            <span class="text-accent font-bold text-sm uppercase tracking-widest">Notre différence</span>
-            <h2 class="text-3xl md:text-4xl lg:text-5xl font-display font-extrabold text-primary mt-4 mb-6">
+            <span class="inline-block py-1.5 px-4 rounded-full bg-academy-accent/10 text-academy-primary text-xs font-bold uppercase tracking-wider mb-6 border border-academy-accent/20">
+                Notre Différence
+            </span>
+            <h2 class="text-3xl md:text-4xl lg:text-5xl font-display font-extrabold text-academy-primary mt-4 mb-6 tracking-tight leading-tight">
                 Pourquoi nos mentors sont uniques
             </h2>
-            <p class="text-lg text-gray-600">
+            <p class="text-lg text-text-muted font-sans leading-relaxed">
                 Nous ne recrutons pas des professeurs. Nous recrutons des praticiens passionnés.
             </p>
         </div>
@@ -37,16 +42,23 @@
             @endphp
 
             @foreach($reasons as $index => $reason)
-                <div class="group bg-gray-50 rounded-2xl p-8 border border-gray-100 hover:border-accent/30 hover:shadow-card hover:-translate-y-2 transition-all duration-500" data-aos="fade-up" data-aos-delay="{{ $index * 100 }}">
-                    <div class="w-14 h-14 bg-accent/20 rounded-xl flex items-center justify-center mb-6 group-hover:bg-accent transition-colors duration-500">
-                        <svg class="w-7 h-7 text-accent-dark group-hover:text-primary transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div 
+                    class="group bg-surface rounded-2xl p-8 border border-border hover:border-academy-accent/50 hover:shadow-xl hover:shadow-academy-primary/5 hover:-translate-y-1 transition-all duration-500" 
+                    data-aos="fade-up" 
+                    data-aos-delay="{{ min($index * 100, 300) }}"
+                >
+                    <!-- Icône avec contraste AAA garanti (Fond doré + Icône bleu ardoise) -->
+                    <div class="w-14 h-14 bg-academy-accent rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 group-hover:shadow-[0_0_15px_rgba(252,215,11,0.3)] transition-all duration-500">
+                        <svg class="w-7 h-7 text-academy-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="{{ $reason['icon'] }}"/>
                         </svg>
                     </div>
-                    <h3 class="text-xl font-display font-bold text-primary mb-3 group-hover:text-accent transition-colors">
+                    
+                    <h3 class="text-xl font-display font-bold text-academy-primary mb-3 group-hover:text-academy-accent transition-colors duration-300 tracking-tight">
                         {{ $reason['title'] }}
                     </h3>
-                    <p class="text-gray-600 leading-relaxed">
+                    
+                    <p class="text-text-muted font-sans leading-relaxed">
                         {{ $reason['desc'] }}
                     </p>
                 </div>

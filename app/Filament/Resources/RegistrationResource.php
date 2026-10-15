@@ -20,6 +20,7 @@ use Maatwebsite\Excel\Facades\Excel;
 use Illuminate\Database\Eloquent\Builder;
 use App\Exports\RegistrationExportWithStats;
 use Filament\Notifications\Notification;
+use Illuminate\Support\Collection;
 
 
 class RegistrationResource extends Resource
@@ -267,38 +268,6 @@ class RegistrationResource extends Resource
             );
         })
         ->visible(fn () => request()->has('tableFilter')), // Visible seulement si des filtres sont actifs
-
-    // Export de la sélection
-    Tables\Actions\Action::make('export_selected')
-        ->label('Export sélection')
-        ->icon('heroicon-o-clipboard-document-check')
-        ->color('warning')
-        ->tooltip('Exporte uniquement les inscriptions sélectionnées')
-        ->requiresConfirmation()
-        ->modalHeading('Exporter la sélection ?')
-        ->modalDescription('Seules les inscriptions cochées seront exportées.')
-        ->action(function (Tables\Table $table) {
-            $selectedIds = $table->getSelectedRecords()->pluck('id');
-
-            if ($selectedIds->isEmpty()) {
-                \Filament\Notifications\Notification::make()
-                    ->title('Aucune inscription sélectionnée')
-                    ->body('Veuillez cocher au moins une inscription dans le tableau.')
-                    ->warning()
-                    ->send();
-
-                return;
-            }
-
-            $query = Registration::whereIn('id', $selectedIds);
-
-            $filename = 'inscriptions-utc-academy-selection-' . now()->format('Y-m-d_H-i') . '.xlsx';
-
-            return Excel::download(
-                new RegistrationExport($query, [], 'selected'),
-                $filename
-            );
-        }),
 ])
 
             ->filters([
@@ -510,6 +479,36 @@ Tables\Actions\Action::make('reject')
             ->bulkActions([
                 Tables\Actions\BulkActionGroup::make([
                     Tables\Actions\DeleteBulkAction::make(),
+                    Tables\Actions\BulkAction::make('export_selected')
+                        ->label('Exporter la sélection')
+                        ->icon('heroicon-o-clipboard-document-check')
+                        ->color('warning')
+                        ->tooltip('Exporte uniquement les inscriptions sélectionnées')
+                        ->requiresConfirmation()
+                        ->modalHeading('Exporter la sélection ?')
+                        ->modalDescription('Seules les inscriptions cochées seront exportées.')
+                        ->action(function (Collection $records) {
+                            $selectedIds = $records->pluck('id');
+
+                            if ($selectedIds->isEmpty()) {
+                                \Filament\Notifications\Notification::make()
+                                    ->title('Aucune inscription sélectionnée')
+                                    ->body('Veuillez cocher au moins une inscription dans le tableau.')
+                                    ->warning()
+                                    ->send();
+
+                                return;
+                            }
+
+                            $query = Registration::whereIn('id', $selectedIds);
+
+                            $filename = 'inscriptions-utc-academy-selection-' . now()->format('Y-m-d_H-i') . '.xlsx';
+
+                            return Excel::download(
+                                new RegistrationExport($query, [], 'selected'),
+                                $filename
+                            );
+                        }),
                 ]),
             ])
             ->defaultSort('created_at', 'desc');

@@ -1,30 +1,73 @@
 @import "tailwindcss";
 
-/* 1. Définition du Design System (Nouvelle syntaxe Tailwind v4) */
+/* ==========================================================================
+   1. DÉFINITION DU DESIGN SYSTEM (Tailwind v4 @theme)
+   ========================================================================== */
 @theme {
-  --color-primary: #2D3E51;
-  --color-primary-dark: #1A2530;
-  --color-primary-light: #3D5168;
-  --color-accent: #FDD500;
-  --color-accent-dark: #E5C200;
+  /* 🌐 Polices globales (Mises à jour selon les nouvelles maquettes) */
+  --font-sans: 'Open Sans', system-ui, -apple-system, sans-serif;
+  --font-display: 'Montserrat', system-ui, sans-serif;
 
-  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-  --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+  /* 🏢 UTC-SERVICES (Bleu foncé, Bleu royal, Turquoise) */
+  --color-services-primary: #0B1640;
+  --color-services-primary-light: #152259;
+  --color-services-primary-dark: #060D26;
+  --color-services-secondary: #1E5CE6;
+  --color-services-secondary-light: #4B7EE8;
+  --color-services-secondary-dark: #1545B0;
+  --color-services-accent: #1FC8C8;
+  --color-services-accent-light: #4FD4D4;
+  --color-services-accent-dark: #169E9E;
+
+  /* 🚀 UTC-SHINE (Bleu profond, Orange vif) */
+  --color-shine-primary: #004A7A;
+  --color-shine-primary-light: #006BA8;
+  --color-shine-primary-dark: #003355;
+  --color-shine-accent: #FE961C;
+  --color-shine-accent-light: #FFAD4D;
+  --color-shine-accent-dark: #E07A0F;
+
+  /* 🎓 UTC-ACADEMY (Bleu ardoise, Jaune d'or) */
+  --color-academy-primary: #2E3E50;
+  --color-academy-primary-light: #3D5066;
+  --color-academy-primary-dark: #1F2A36;
+  --color-academy-accent: #FCD70B;
+  --color-academy-accent-light: #FDE04D;
+  --color-academy-accent-dark: #E0C00A;
+
+  /* 🎨 Couleurs neutres et sémantiques (Communes aux 3 pôles) */
+  --color-surface: #FFFFFF;
+  --color-background: #F8FAFC;
+  --color-border: #E2E8F0;
+  --color-text: #333333;
+  --color-text-muted: #64748B;
+  --color-success: #10B981;
+  --color-warning: #F59E0B;
+  --color-error: #EF4444;
+  --color-info: #3B82F6;
 }
 
-/* 2. Styles de base globaux */
+/* ==========================================================================
+   2. STYLES DE BASE GLOBAUX (@layer base)
+   ========================================================================== */
 @layer base {
   body {
-    @apply bg-white text-slate-900 antialiased;
+    @apply bg-surface text-text antialiased;
     scroll-behavior: smooth;
+    font-family: var(--font-sans);
   }
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
-    @apply text-primary font-bold tracking-tight;
+    @apply font-extrabold tracking-tight;
   }
 
-  /* Personnalisation de la scrollbar */
+  /* Hiérarchie typographique par défaut (peut être surchargée par les pôles) */
+  h1 { @apply text-4xl md:text-5xl lg:text-6xl; }
+  h2 { @apply text-3xl md:text-4xl; }
+  h3 { @apply text-xl md:text-2xl; }
+
+  /* Personnalisation de la scrollbar (Neutre par défaut) */
   ::-webkit-scrollbar {
     width: 10px;
   }
@@ -32,18 +75,71 @@
     @apply bg-gray-100;
   }
   ::-webkit-scrollbar-thumb {
-    @apply bg-primary rounded-full;
+    @apply bg-slate-400 rounded-full;
   }
   ::-webkit-scrollbar-thumb:hover {
-    @apply bg-primary-dark;
+    @apply bg-slate-500;
   }
 }
 
-/* 3. Composants réutilisables */
+/* ==========================================================================
+   3. COMPOSANTS RÉUTILISABLES (@layer components)
+   ========================================================================== */
 @layer components {
-  .btn-primary {
-    @apply bg-accent text-primary px-6 py-3 rounded-xl font-bold
-           hover:bg-accent-dark hover:shadow-lg hover:shadow-accent/20
+  /* Boutons UTC-SERVICES */
+  .btn-services-primary {
+    @apply bg-services-accent text-services-primary font-display font-bold px-8 py-3.5 rounded-xl
+           hover:bg-services-accent-light hover:shadow-[0_0_20px_rgba(31,200,200,0.4)]
            transition-all duration-300;
   }
+  .btn-services-secondary {
+    @apply bg-services-secondary text-white font-display font-bold px-8 py-3.5 rounded-xl
+           hover:bg-services-secondary-dark transition-all duration-300;
+  }
+
+  /* Boutons UTC-SHINE */
+  .btn-shine-primary {
+    @apply bg-shine-accent text-shine-primary font-display font-bold px-8 py-3.5 rounded-xl
+           hover:bg-shine-accent-light hover:shadow-[0_0_20px_rgba(254,150,28,0.4)]
+           transition-all duration-300;
+  }
+
+  /* Boutons UTC-ACADEMY */
+  .btn-academy-primary {
+    @apply bg-academy-accent text-academy-primary font-display font-bold px-8 py-3.5 rounded-xl
+           hover:bg-academy-accent-light hover:shadow-[0_0_20px_rgba(252,215,11,0.4)]
+           transition-all duration-300;
+  }
+
+  /* Navbar Glassmorphism (Neutre, s'adapte au contexte) */
+  .navbar-glass {
+    @apply bg-surface/95 backdrop-blur-md shadow-sm;
+  }
+
+  /* Effet de carte premium */
+  .card-hover {
+    @apply transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl;
+  }
+}
+
+/* ==========================================================================
+   4. ANIMATIONS PERSONNALISÉES
+   ========================================================================== */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
+}
+.floating {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.partners-scroll {
+  animation: scroll 30s linear infinite;
+}
+.partners-scroll:hover {
+  animation-play-state: paused;
 }
