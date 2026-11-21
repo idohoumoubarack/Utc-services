@@ -2,17 +2,17 @@
     currentSlide: 0,
     slides: [
         {
-            image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1920&q=80',
+            image: 'images/hero_service1.jpg',
             title: 'Transformez votre avenir numérique',
-            subtitle: 'UTC-SERVICES vous accompagne vers l\'excellence professionnelle'
+            subtitle: 'UTC SERVICES vous accompagne vers l\'excellence professionnelle'
         },
         {
-            image: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?w=1920&q=80',
+            image: 'images/hero_service2.jpg',
             title: 'Formation & Innovation',
             subtitle: 'Développez vos compétences avec nos experts'
         },
         {
-            image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=1920&q=80',
+            image: 'images/hero_service3.jpg',
             title: 'Incubation de projets',
             subtitle: 'Donnez vie à vos idées avec UTC-SHINE'
         }
@@ -49,7 +49,7 @@ class="relative h-screen overflow-hidden bg-services-primary">
             <!-- Image de fond avec overlay gradient premium -->
             <div class="absolute inset-0 bg-cover bg-center" :style="`background-image: url(${slide.image})`"></div>
             
-            {{-- ✅ NOUVEAU GRADIENT : Bleu foncé UTC-SERVICES avec touche turquoise --}}
+            {{-- ✅ NOUVEAU GRADIENT : Bleu foncé UTC SERVICES avec touche turquoise --}}
             <div class="absolute inset-0 bg-gradient-to-r from-services-primary/95 via-services-primary/80 to-services-primary/40"></div>
             <div class="absolute inset-0 bg-gradient-to-t from-services-primary/60 via-transparent to-transparent"></div>
 

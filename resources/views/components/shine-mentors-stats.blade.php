@@ -3,10 +3,10 @@
 @php
     // ✅ SÉCURITÉ (Règle 17) : Fallbacks élégants si les données ne sont pas passées
     $defaults = [
-        'mentors' => 25,
-        'years' => 150,
-        'startups' => 40,
-        'countries' => 12,
+        'mentors' => 10,
+        'years' => 30,
+        'startups' => 5,
+        'countries' => 1,
     ];
     $data = array_merge($defaults, $stats);
 

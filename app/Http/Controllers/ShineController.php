@@ -62,12 +62,12 @@ class ShineController extends Controller
                 'slug' => 'incubation',
             ],
             [
-                'title' => 'Accélération',
+                'title' => 'Lancement',
                 'duration' => '3 Mois',
                 'desc' => 'Scale ton business, lève des fonds et connecte-toi aux investisseurs.',
                 'icon' => 'M13 10V3L4 14h7v7l9-11h-7z',
                 'featured' => false,
-                'slug' => 'acceleration',
+                'slug' => 'lancement',
             ],
         ];
     }
@@ -120,7 +120,7 @@ class ShineController extends Controller
             $programs = [
                 [
                     'id' => 'ideation',
-                    'title' => 'Idéation & Conception',
+                    'title' => 'Idéation',
                     'subtitle' => 'Transformez une idée brute en concept structuré.',
                     'duration' => '3 Mois',
                     'target' => 'Étudiants & Porteurs d\'idées',
@@ -131,7 +131,7 @@ class ShineController extends Controller
                 ],
                 [
                     'id' => 'incubation',
-                    'title' => 'Incubation & Lancement',
+                    'title' => 'Incubation',
                     'subtitle' => 'Construisez votre MVP et acquérez vos premiers utilisateurs.',
                     'duration' => '6 Mois',
                     'target' => 'Jeunes diplômés & Projets validés',
@@ -141,8 +141,8 @@ class ShineController extends Controller
                     'benefits' => ['Bureau dédié', 'Accès au réseau de mentors', 'Présentation au Demo Day']
                 ],
                 [
-                    'id' => 'acceleration',
-                    'title' => 'Accélération & Croissance',
+                    'id' => 'lancement',
+                    'title' => 'Lancement',
                     'subtitle' => 'Passez à l\'échelle et structurez votre levée de fonds.',
                     'duration' => '3 Mois',
                     'target' => 'Startups lancées (Traction)',

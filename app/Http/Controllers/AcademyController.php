@@ -109,11 +109,11 @@ class AcademyController extends Controller
         $comparison = [
             'utc' => [
                 'Pratique vs Théorie' => '80% pratique, 20% théorie',
-                'Taille des groupes' => '15 apprenants maximum',
+                'Taille des groupes' => '20 apprenants maximum',
                 'Mentorat' => '1:1 hebdomadaire inclus',
                 'Projets' => '5 projets réels pour le portfolio',
                 'Suivi post-formation' => '6 mois d\'accompagnement carrière',
-                'Entreprises partenaires' => '50+ entreprises locales',
+                'Entreprises partenaires' => '10+ entreprises locales',
             ],
             'others' => [
                 'Pratique vs Théorie' => '30% pratique, 70% théorie',

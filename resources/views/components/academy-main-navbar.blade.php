@@ -21,7 +21,7 @@
             <!-- Logo UTC-ACADEMY -->
             <div class="flex items-center space-x-3">
                 <a href="{{ route('academy.index') }}" class="flex items-center space-x-3 group" aria-label="UTC-ACADEMY - Accueil">
-                    <img src="{{ asset('images/logo-academy.jpeg') }}" 
+                    <img src="{{ asset('images/logo-academy.png') }}" 
                          alt="UTC-ACADEMY Logo" 
                          class="h-10 w-auto"
                     >

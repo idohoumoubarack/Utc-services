@@ -30,13 +30,13 @@
                     [
                         'num' => '02',
                         'title' => 'Incubation',
-                        'desc' => 'Lancer le produit',
+                        'desc' => 'Concevoir, développer et tester le produit',
                         'icon' => 'M13 10V3L4 14h7v7l9-11h-7z'
                     ],
                     [
                         'num' => '03',
-                        'title' => 'Accélération',
-                        'desc' => "Passer à l'échelle",
+                        'title' => 'Lancement',
+                        'desc' => "Lancer sur le marché et trouver ses premiers clients",
                         'icon' => 'M13 7h8m0 0v8m0-8l-8 8-4-4-6 6'
                     ]
                 ];

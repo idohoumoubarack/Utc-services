@@ -14,17 +14,17 @@
     :class="{ 'navbar-glass border-b border-border': scrolled, 'bg-transparent border-b border-transparent': !scrolled }"
     class="fixed w-full top-0 z-50 transition-all duration-300"
     role="navigation"
-    aria-label="Navigation principale UTC-SERVICES"
+    aria-label="Navigation principale UTC SERVICES"
 >
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between items-center h-20">
 
             <!-- 1. Logo UTC-SERVICES -->
             <div class="flex items-center">
-                <a href="{{ route('home') }}" class="flex items-center group" aria-label="UTC-SERVICES - Accueil">
+                <a href="{{ route('home') }}" class="flex items-center group" aria-label="UTC SERVICES - Accueil">
                     <img 
-                        src="{{ asset('images/logo-services.jpeg') }}" 
-                        alt="UTC-SERVICES Logo" 
+                        src="{{ asset('images/logo-services.png') }}" 
+                        alt="UTC SERVICES Logo" 
                         class="h-10 w-auto object-contain group-hover:scale-105 transition-transform duration-300"
                     >
                 </a>
@@ -99,7 +99,7 @@
                                     </svg>
                                 </div>
                                 <div class="ml-3">
-                                    <div class="font-bold text-services-primary">UTC-SERVICES</div>
+                                    <div class="font-bold text-services-primary">UTC SERVICES</div>
                                     <div class="text-xs text-services-primary/70">Services & Prestations</div>
                                 </div>
                             </div>
@@ -171,14 +171,14 @@
                 </a>
 
                 {{-- Entreprises --}}
-                <a href="{{ route('business') }}" 
+              <!--   <a href="{{ route('business') }}" 
                    class="font-medium transition-colors duration-300 relative group focus:outline-none focus-visible:ring-2 focus-visible:ring-services-accent focus-visible:ring-offset-2 rounded"
                    :class="scrolled ? ({{ $isActive('business*') }} ? 'text-services-primary font-semibold' : 'text-services-primary/70 hover:text-services-accent') : ({{ $isActive('business*') }} ? 'text-white font-semibold' : 'text-white/80 hover:text-services-accent')"
                    :aria-current="{{ $isActive('business*') }} ? 'page' : false">
                     Entreprises
                     <span class="absolute bottom-0 left-0 h-0.5 bg-services-accent transition-all duration-300" 
                           :class="{{ $isActive('business*') }} ? 'w-full' : 'w-0 group-hover:w-full'"></span>
-                </a>
+                </a> -->
 
                 <!-- CTA Contact -->
                 <a href="{{ route('contact') }}" 
@@ -235,7 +235,7 @@
                 <div x-show="mobilePolesOpen" x-collapse class="mt-2 space-y-1">
                     <div class="px-4 py-2 rounded-lg bg-services-accent/10 border border-services-accent/30 flex items-center space-x-2 mb-2">
                         <span class="w-2 h-2 bg-services-accent rounded-full"></span>
-                        <span class="text-sm font-bold text-services-primary">UTC-SERVICES (actif)</span>
+                        <span class="text-sm font-bold text-services-primary">UTC SERVICES (actif)</span>
                     </div>
                     <a href="{{ route('academy.index') }}" @click="open = false" class="block px-4 py-3 rounded-lg text-services-primary/70 hover:bg-gray-50 hover:text-services-primary font-medium transition-colors">UTC-ACADEMY</a>
                     <a href="{{ route('shine') }}" @click="open = false" class="block px-4 py-3 rounded-lg text-services-primary/70 hover:bg-gray-50 hover:text-services-primary font-medium transition-colors">UTC-SHINE</a>

@@ -77,7 +77,7 @@
                 <div class="absolute inset-0 bg-academy-accent/10 rounded-3xl transform rotate-3 scale-[1.02]"></div>
                 
                 <img
-                    src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=800&q=80"
+                    src="/images/mentors_shine.jpg"
                     alt="Mentor UTC-ACADEMY en formation"
                     class="relative rounded-3xl shadow-2xl shadow-academy-primary/10 w-full h-[500px] object-cover"
                     loading="lazy"

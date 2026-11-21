@@ -3,11 +3,11 @@
 @php
     // ✅ SÉCURITÉ (Règle 17) : Fallback élégant si aucune startup à la une n'est définie
     $data = $featuredStartup ?? [
-        'name' => 'PayCampus',
-        'founder' => 'Marc Agbangla',
-        'quote' => "Étudiant en dernière année de licence, j'avais une idée pour faciliter les paiements entre étudiants. UTC-SHINE m'a aidé à structurer mon business model, à coder mon MVP et à trouver mes 100 premiers utilisateurs. Aujourd'hui, nous traitons plus de 1000 transactions par mois.",
+        'name' => 'Kinnou Stock',
+        'founder' => 'Zeïnabou OUSSENI',
+        'quote' => "Apprenante en fin de parcours certifiant à l'Ecole des Métiers du Numérique, J'ai effectué un stage academique au sein de UTC SERVICES Parakou. Au terme de ce stage j'ai réalisé Kinnou Stock application mobile de gestion de stocks et des ventes pour les petits commerçants. Grâce à l'appuis de UTC-SHINE, j'ai amélioré mon pitch, consolidé mon projet entrepreunarial et même réussit à décrocher mon premier client.",
         'cohort' => '2024',
-        'image' => 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=800&q=80',
+        'image' => '/images/temoin_shine.jpeg',
         'metrics' => [
             ['label' => 'Transactions/mois', 'value' => '1000+'],
             ['label' => 'Employés', 'value' => '5'],
@@ -45,7 +45,7 @@
                 </span>
                 
                 <h2 class="text-4xl md:text-5xl font-display font-extrabold text-[#004A7A] mt-4 mb-6 leading-[1.1] tracking-tight">
-                    "J'ai lancé <span class="text-[#FE961C]">{{ $data['name'] }}</span> à 23 ans grâce à <span class="text-[#FE961C]">UTC-SHINE</span>."
+                    "J'ai lancé <span class="text-[#FE961C]">{{ $data['name'] }}</span> grâce à <span class="text-[#FE961C]">UTC-SHINE</span>."
                 </h2>
                 
                 <!-- Guillemet décoratif -->
@@ -74,7 +74,7 @@
                     </div>
                 </div>
 
-                <!-- Grille de métriques dynamique -->
+                <!-- Grille de métriques dynamique
                 <div class="grid grid-cols-3 gap-6 pt-8 border-t border-[#004A7A]/10">
                     @foreach($data['metrics'] as $metric)
                         @php
@@ -90,7 +90,7 @@
                             </div>
                         </div>
                     @endforeach
-                </div>
+                </div> -->
             </div>
 
         </div>

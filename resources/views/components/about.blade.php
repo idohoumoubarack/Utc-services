@@ -18,21 +18,21 @@
                 </h2>
                 
                 <p class="text-lg text-text-muted mb-6 leading-relaxed font-sans">
-                    UTC-SERVICES est un centre de formation professionnelle et d'accompagnement entrepreneurial basé à Parakou. Nous combinons expertise technique et innovation pour transformer les carrières et faire émerger les projets de demain.
+                    UTC SERVICES est un hub d'innovation numérique basé à Parakou. Nous combinons expertise technique et innovation pour transformer les carrières, accompagner les entreprises & entrepreneurs et faire émerger les projets de demain.
                 </p>
                 
                 <p class="text-lg text-text-muted mb-10 leading-relaxed font-sans">
-                    Notre vision : devenir le leader régional de la formation numérique et de l'incubation de projets innovants en Afrique de l'Ouest.
+                    Notre vision : devenir l'un des leaders régional de la formation numérique et de l'incubation de projets innovants en Afrique de l'Ouest.
                 </p>
 
                 <!-- Statistiques -->
                 <div class="grid grid-cols-3 gap-8 border-t border-border pt-8">
                     <div>
-                        <div class="text-4xl font-display font-extrabold text-services-primary">500<span class="text-services-accent">+</span></div>
+                        <div class="text-4xl font-display font-extrabold text-services-primary">30<span class="text-services-accent">+</span></div>
                         <div class="text-sm text-text-muted mt-1 font-semibold font-sans">Apprenants formés</div>
                     </div>
                     <div>
-                        <div class="text-4xl font-display font-extrabold text-services-primary">50<span class="text-services-accent">+</span></div>
+                        <div class="text-4xl font-display font-extrabold text-services-primary">10<span class="text-services-accent">+</span></div>
                         <div class="text-sm text-text-muted mt-1 font-semibold font-sans">Projets incubés</div>
                     </div>
                     <div>
@@ -48,8 +48,8 @@
                 <div class="absolute -top-4 -left-4 w-24 h-24 border-2 border-services-accent rounded-2xl"></div>
                 <div class="absolute -bottom-4 -right-4 w-32 h-32 bg-services-primary rounded-2xl -z-10"></div>
                 
-                <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=800&q=80"
-                     alt="Équipe UTC-SERVICES en collaboration"
+                <img src="images/about_service.jpg"
+                     alt="Équipe UTC SERVICES en collaboration"
                      class="relative rounded-2xl shadow-2xl w-full h-[500px] object-cover"
                      loading="lazy">
 

@@ -12,7 +12,7 @@
         
         <!-- Sous-titre -->
         <p class="text-xl text-white/80 font-sans mb-10 max-w-2xl mx-auto leading-relaxed">
-            Rejoignez une méthode qui a fait ses preuves. <span class="text-academy-accent font-semibold">85%</span> de nos diplômés trouvent un emploi en 3 mois.
+            Rejoignez une méthode qui a fait ses preuves. <span class="text-academy-accent font-semibold">85%</span> de nos certifiés trouvent un emploi en 3 mois.
         </p>
 
         <!-- Boutons d'action -->

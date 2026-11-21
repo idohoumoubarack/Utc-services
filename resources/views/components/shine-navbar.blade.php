@@ -24,7 +24,7 @@
                     {{-- ✅ OPTION 1 : LOGO IMAGE (Active par défaut) --}}
                     {{-- 💡 ASTUCE : Si votre logo est sombre, ajoutez :class="scrolled ? '' : 'brightness-0 invert'" pour le rendre blanc avant le scroll --}}
                     <img 
-                        src="{{ asset('images/shine-logo.jpeg') }}" 
+                        src="{{ asset('images/shine-logo.png') }}" 
                         alt="UTC-SHINE Logo" 
                         class="h-12 w-auto group-hover:scale-105 transition-transform duration-300"
                     >

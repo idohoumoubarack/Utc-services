@@ -14,7 +14,7 @@
                     
                     {{-- ✅ OPTION 1 : LOGO IMAGE (Active par défaut) --}}
                     <img 
-                        src="{{ asset('images/shine-logo.jpeg') }}" 
+                        src="{{ asset('images/shine-logo.png') }}" 
                         alt="UTC-SHINE Logo" 
                         class="h-12 w-auto hover:scale-105 transition-transform duration-300"
                     >

@@ -56,7 +56,7 @@
                 <!-- Forme décorative en arrière-plan -->
                 <div class="absolute inset-0 bg-academy-accent/10 rounded-3xl transform rotate-3 scale-[1.02]"></div>
                 
-                <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&q=80" 
+                <img src="images/academy_method.jpg" 
                      alt="Étudiants UTC-ACADEMY en collaboration sur un projet" 
                      class="relative rounded-3xl shadow-2xl shadow-academy-primary/10 w-full h-[500px] lg:h-[600px] object-cover"
                      loading="lazy">

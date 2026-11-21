@@ -45,7 +45,7 @@
                 <!-- Forme décorative en arrière-plan -->
                 <div class="absolute inset-0 bg-[#FE961C]/10 rounded-3xl transform rotate-3 scale-[1.02]"></div>
                 
-                <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?w=1000&q=80" 
+                <img src="/images/incub_banner.jpg" 
                      alt="Jeunes entrepreneurs en collaboration à UTC-SHINE" 
                      class="relative rounded-3xl shadow-2xl shadow-[#004A7A]/40 w-full h-[500px] object-cover border border-white/10"
                      loading="lazy"
@@ -59,7 +59,7 @@
                         </svg>
                     </div>
                     <div>
-                        <div class="font-display font-extrabold text-[#004A7A] text-lg leading-tight">+40</div>
+                        <div class="font-display font-extrabold text-[#004A7A] text-lg leading-tight">+5</div>
                         <div class="text-sm text-gray-500 font-sans font-medium">Startups incubées</div>
                     </div>
                 </div>

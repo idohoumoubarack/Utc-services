@@ -10,7 +10,7 @@
             <div>
                 <div class="mb-6">
                     <a href="{{ route('academy.index') }}" class="inline-block group" aria-label="Retour à l'accueil UTC-ACADEMY">
-                        <img src="{{ asset('images/logo-academy.jpeg') }}" alt="UTC-ACADEMY Logo" class="h-12 w-auto ">
+                        <img src="{{ asset('images/logo-academy.png') }}" alt="UTC-ACADEMY Logo" class="h-12 w-auto ">
                     </a>
                 </div>
                 <p class="text-white/70 font-sans mb-6 leading-relaxed">

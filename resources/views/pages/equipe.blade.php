@@ -30,7 +30,7 @@
                 </div>
                 
                 <div class="relative" data-aos="fade-left">
-                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&q=80" alt="Collaboration équipe UTC" class="rounded-2xl shadow-xl w-full h-[400px] object-cover">
+                    <img src="/images/equipe_service.jpeg" alt="Collaboration équipe UTC" class="rounded-2xl shadow-xl w-full h-[400px] object-cover">
                     
                     <!-- Badge flottant (Nouvelle palette + Contraste AAA) -->
                     <div class="absolute -bottom-6 -left-6 bg-services-accent p-6 rounded-2xl shadow-[0_0_25px_rgba(31,200,200,0.3)] hidden md:block">
