@@ -101,6 +101,16 @@
                           :class="{{ $isActive('academy.gallery*') }} ? 'w-full' : 'w-0 group-hover:w-full'"></span>
                 </a>
 
+                {{-- Gala La Nuit d'Or --}}
+                <a href="{{ route('academy.gala') }}" 
+                   class="font-medium transition-colors duration-300 relative group focus:outline-none focus-visible:ring-2 focus-visible:ring-academy-accent focus-visible:ring-offset-2 rounded"
+                   :class="scrolled ? ({{ $isActive('academy.gala*') }} ? 'text-academy-primary font-semibold' : 'text-academy-primary/70 hover:text-academy-accent') : ({{ $isActive('academy.gala*') }} ? 'text-white font-semibold' : 'text-white/80 hover:text-academy-accent')"
+                   :aria-current="{{ $isActive('academy.gala*') }} ? 'page' : false">
+                    Gala <span class="text-academy-accent" aria-hidden="true">✦</span>
+                    <span class="absolute bottom-0 left-0 h-0.5 bg-academy-accent transition-all duration-300" 
+                          :class="{{ $isActive('academy.gala*') }} ? 'w-full' : 'w-0 group-hover:w-full'"></span>
+                </a>
+
                 <!-- Dropdown "Nos pôles" (Premium avec distinction claire) -->
                 <div class="relative" @mouseenter="dropdownOpen = true" @mouseleave="dropdownOpen = false">
                     <button 
@@ -235,6 +245,7 @@
             <a href="{{ route('academy.success') }}" @click="open = false" class="block px-4 py-3 rounded-lg font-medium transition-colors {{ request()->routeIs('academy.success*') ? 'bg-academy-accent/10 text-academy-primary font-bold' : 'text-academy-primary/70 hover:bg-gray-50 hover:text-academy-primary' }}">Réussites</a>
             <a href="{{ route('academy.passerelle') }}" @click="open = false" class="block px-4 py-3 rounded-lg font-medium transition-colors {{ request()->routeIs('academy.passerelle*') ? 'bg-academy-accent/10 text-academy-primary font-bold' : 'text-academy-primary/70 hover:bg-gray-50 hover:text-academy-primary' }}">Passerelle Numérique</a>
             <a href="{{ route('academy.gallery') }}" @click="open = false" class="block px-4 py-3 rounded-lg font-medium transition-colors {{ request()->routeIs('academy.gallery*') ? 'bg-academy-accent/10 text-academy-primary font-bold' : 'text-academy-primary/70 hover:bg-gray-50 hover:text-academy-primary' }}">Galerie</a>
+            <a href="{{ route('academy.gala') }}" @click="open = false" class="block px-4 py-3 rounded-lg font-medium transition-colors {{ request()->routeIs('academy.gala*') ? 'bg-academy-accent/10 text-academy-primary font-bold' : 'text-academy-primary/70 hover:bg-gray-50 hover:text-academy-primary' }}">Gala La Nuit d’Or <span class="text-academy-accent">✦</span></a>
 
             <div class="pt-4 mt-4 border-t border-border">
                 <div class="px-4 text-xs font-bold text-text-muted uppercase tracking-wider mb-2">Nos pôles</div>

@@ -1,0 +1,115 @@
+/* =========================================================
+   LA NUIT D'OR — intégration Laravel
+   (compléments au thème : formulaire serveur, confirmations)
+   ========================================================= */
+
+/* ---- alertes du formulaire ---- */
+.form-alert{
+  margin:16px 0 0;padding:12px 14px;border-radius:10px;
+  border:1px solid rgba(255,111,97,.45);background:rgba(255,111,97,.1);
+  color:#FFC9C2;font-size:12px;line-height:1.55;
+}
+.form-alert ul{margin:0;padding-left:16px}
+.form-alert li+li{margin-top:4px}
+
+/* ---- modal : dégager la croix de fermeture et resserrer les étapes ---- */
+@media (max-width:1024px){
+  .booking__aside{padding-top:42px}
+  .booking__total{display:none}
+  .steps{justify-content:flex-start;gap:28px}
+  .steps li{flex:0 0 auto;padding:8px 6px}
+}
+
+.consent{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:11.5px;line-height:1.5;color:var(--muted);cursor:pointer}
+.consent input{appearance:none;-webkit-appearance:none;flex:none;width:16px;height:16px;margin-top:1px;border:1px solid rgba(231,194,92,.5);border-radius:4px;background:rgba(255,255,255,.03);cursor:pointer;position:relative;transition:background .25s,border-color .25s}
+.consent input:checked{background:linear-gradient(135deg,#F7E4A6,#B4882C);border-color:transparent}
+.consent input:checked::after{content:"";position:absolute;left:5px;top:1px;width:4px;height:9px;border:solid #0B1640;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.consent a{color:var(--gold-hi);text-decoration:underline;text-underline-offset:2px}
+
+.btn.is-loading{opacity:.7;pointer-events:none}
+
+/* ---- carte alumni « majeur de promotion » ---- */
+.alumni__card--gold{
+  border-color:rgba(231,194,92,.55);
+  box-shadow:0 0 0 1px rgba(231,194,92,.18),0 30px 60px -30px rgba(231,194,92,.35);
+}
+.alumni__card--gold::before{
+  content:"★ Majeur 2024–2025";
+  position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:4;
+  padding:5px 12px;border-radius:999px;white-space:nowrap;
+  background:linear-gradient(135deg,#F7E4A6,#B4882C);
+  color:#120C02;font-size:8px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+}
+
+/* =========================================================
+   PAGE DE CONFIRMATION
+   ========================================================= */
+.confirm{
+  position:relative;min-height:100vh;overflow:hidden;
+  padding:clamp(28px,5vw,64px) 20px 70px;
+  background:
+    radial-gradient(60% 45% at 50% 0%,rgba(231,194,92,.16),transparent 70%),
+    radial-gradient(40% 30% at 85% 85%,rgba(30,92,230,.15),transparent 70%),
+    #050A1C;
+}
+.confirm::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(rgba(231,194,92,.5) 0.6px,transparent 0.7px);
+  background-size:34px 34px;opacity:.14;
+  -webkit-mask-image:radial-gradient(70% 60% at 50% 30%,#000 20%,transparent 100%);
+          mask-image:radial-gradient(70% 60% at 50% 30%,#000 20%,transparent 100%);
+}
+.confirm__wrap{position:relative;z-index:2;width:min(760px,100%);margin:0 auto}
+.confirm__brand{display:flex;justify-content:center;margin-bottom:clamp(20px,4vw,34px)}
+.confirm__brand img{width:min(180px,45vw);height:auto;filter:drop-shadow(0 10px 30px rgba(0,0,0,.5))}
+.confirm__card{
+  border-radius:20px;border:1px solid rgba(231,194,92,.32);
+  background:linear-gradient(165deg,rgba(21,34,89,.75),rgba(6,12,34,.92) 60%);
+  box-shadow:0 40px 80px -40px rgba(0,0,0,.9);
+  padding:clamp(24px,4.2vw,44px);
+}
+.confirm__check{display:flex;justify-content:center;color:var(--gold);margin-bottom:10px}
+.confirm__check svg{width:58px;height:58px}
+.confirm__title{font-family:var(--font-display);font-size:clamp(24px,3.4vw,34px);font-weight:500;text-align:center;color:var(--champagne);line-height:1.2}
+.confirm__title em{font-style:normal;color:var(--gold)}
+.confirm__lead{margin:12px auto 0;max-width:52ch;text-align:center;font-size:13.5px;line-height:1.7;color:var(--muted)}
+.confirm__lead b{color:var(--gold-hi);letter-spacing:.06em}
+
+.confirm .eticket{margin-top:26px}
+.confirm__grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px;margin-top:14px}
+.confirm__grid dt{font-size:8px;letter-spacing:.24em;text-transform:uppercase;color:var(--faint)}
+.confirm__grid dd{font-size:12.5px;color:var(--champagne);margin-top:3px}
+
+.confirm__steps{margin-top:30px;display:grid;gap:10px}
+.confirm__step{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.02)}
+.confirm__step b{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1px solid rgba(231,194,92,.5);color:var(--gold);font-family:var(--font-display);font-size:12px}
+.confirm__step p{font-size:12px;line-height:1.6;color:var(--muted);margin:0}
+.confirm__step p strong{color:var(--champagne)}
+
+.confirm__sign{margin-top:30px;padding-top:22px;border-top:1px solid rgba(255,255,255,.08);text-align:center}
+.confirm__sign-script{font-family:var(--font-serif);font-style:italic;font-size:26px;color:var(--gold-hi);line-height:1}
+.confirm__sign-name{margin-top:8px;font-size:12px;font-weight:600;color:var(--champagne)}
+.confirm__sign-role{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin-top:3px}
+
+.confirm__actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:30px}
+.confirm__back{display:block;text-align:center;margin-top:22px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);text-decoration:none;transition:color .3s}
+.confirm__back:hover{color:var(--gold-hi)}
+
+.confirm__footer{margin-top:34px;text-align:center;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:rgba(247,244,236,.32)}
+.confirm__footer a{color:rgba(247,244,236,.5);text-decoration:none}
+.confirm__footer a:hover{color:var(--gold-hi)}
+
+@media (max-width:620px){
+  .confirm__grid{grid-template-columns:1fr}
+  .confirm__sign-script{font-size:22px}
+}
+
+@media print{
+  .confirm{background:#fff;color:#111;padding:0}
+  .confirm::before,.confirm__brand,.confirm__actions,.confirm__back,.confirm__footer{display:none!important}
+  .confirm__card{border:1px solid #999;background:#fff;box-shadow:none}
+  .confirm__title,.confirm__lead,.confirm__step p,.confirm__sign-name,.confirm__grid dd{color:#111}
+  .confirm__lead b,.confirm__title em,.confirm__sign-script{color:#8a6a1f}
+  .eticket{background:#fff;border-color:#999}
+  .eticket__event,.eticket__grid dd{color:#111}
+}

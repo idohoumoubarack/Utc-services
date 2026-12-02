@@ -11,6 +11,7 @@ use App\Http\Controllers\BlogController;
 use App\Http\Controllers\AcademyController;
 use App\Http\Controllers\Academy\CatalogController;
 use App\Http\Controllers\Academy\RegistrationController;
+use App\Http\Controllers\Academy\GalaController;
 use App\Http\Controllers\ShineController;
 use App\Http\Controllers\ApplicationController;
 use App\Http\Controllers\BusinessController;
@@ -60,6 +61,13 @@ Route::get('/galerie/{albumSlug}', [AcademyController::class, 'album'])->name('g
     Route::post('/passerelle/inscription', [RegistrationController::class, 'store'])->name('passerelle.store');
     Route::get('/academy/confirmation', [AcademyController::class, 'confirmation'])->name('confirmation');
     Route::get('/academy/faq', [AcademyController::class, 'faq'])->name('faq');
+
+    // Gala « La Nuit d'Or » — 19 décembre 2026
+    Route::get('/gala', [GalaController::class, 'index'])->name('gala');
+    Route::post('/gala/reservation', [GalaController::class, 'store'])
+        ->middleware('throttle:10,1')
+        ->name('gala.store');
+    Route::get('/gala/confirmation/{ref}', [GalaController::class, 'confirmation'])->name('gala.confirmation');
 });
 
 
